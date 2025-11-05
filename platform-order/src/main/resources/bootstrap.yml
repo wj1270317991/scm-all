@@ -1,0 +1,27 @@
+server-url: ${SERVICE_ADDR:10.1.21.80}:${NACOS_PORT:8848}
+nacosPwd: XWmyNAcos0310
+spring:
+  application:
+    name: sino-order
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        username: nacos
+        password: ${nacosPwd}
+        server-addr: ${server-url} #Nacos地址
+        namespace: ${ACTIVE_NAMESPACE:dev}
+        cluster-name: ${CLUSTER_NAME:dev}
+        metadata:
+          management:
+            context-path: ${server.servlet.context-path}/actuator
+      config:
+        username: nacos
+        password: ${nacosPwd}
+        server-addr: ${server-url} #Nacos地址
+        namespace: ${ACTIVE_NAMESPACE:dev}
+        file-extension: yaml #这里我们获取的yaml格式的配置
+logging:
+  level:
+    com.alibaba.nacos: WARN  # 仅输出警告及以上日志
