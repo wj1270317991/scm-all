@@ -1,4 +1,4 @@
-package com.platform.order.common.core.exception;
+package com.platform.common.core.exception;
 
 /**
  * com.platform.common.core.exception

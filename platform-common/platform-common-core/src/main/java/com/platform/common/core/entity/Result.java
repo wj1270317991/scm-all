@@ -1,4 +1,4 @@
-package com.platform.order.common.core.entity;
+package com.platform.common.core.entity;
 
 import lombok.Data;
 

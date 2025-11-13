@@ -1,27 +1,31 @@
-server-url: ${SERVICE_ADDR:10.1.21.80}:${NACOS_PORT:8848}
-nacosPwd: XWmyNAcos0310
 spring:
   application:
-    name: sino-order
-  profiles:
-    active: dev
-  cloud:
-    nacos:
-      discovery:
-        username: nacos
-        password: ${nacosPwd}
-        server-addr: ${server-url} #Nacos地址
-        namespace: ${ACTIVE_NAMESPACE:dev}
-        cluster-name: ${CLUSTER_NAME:dev}
-        metadata:
-          management:
-            context-path: ${server.servlet.context-path}/actuator
-      config:
-        username: nacos
-        password: ${nacosPwd}
-        server-addr: ${server-url} #Nacos地址
-        namespace: ${ACTIVE_NAMESPACE:dev}
-        file-extension: yaml #这里我们获取的yaml格式的配置
+    name: platform-order
+  # Redis配置
+  data:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: 0
+    connect-timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+      shutdown-timeout: 100ms
+      command-timeout: 3000ms
+
+server:
+  port: 8081
+
+
+# 订单相关配置
+order:
+  cache:
+    timeout: 30  # 订单缓存时间（分钟）
+    lock-timeout: 10  # 订单锁超时时间（秒）
 logging:
   level:
     com.alibaba.nacos: WARN  # 仅输出警告及以上日志

@@ -1,6 +1,7 @@
 package com.platform.order.common.redis;
 
-import com.platform.order.common.core.entity.Result;
+import com.platform.common.core.entity.Result;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -13,6 +14,7 @@ import java.util.concurrent.TimeUnit;
  * Description:
  */
 @Service
+@ConditionalOnClass(RedisTemplate.class)
 public class RedisService {
 
     private final RedisTemplate<String, Object> redisTemplate;

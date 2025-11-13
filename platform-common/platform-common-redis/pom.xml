@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.example</groupId>
+        <groupId>com.platform</groupId>
         <artifactId>platform-common</artifactId>
         <version>4.4.0</version>
     </parent>
@@ -12,24 +12,20 @@
     <artifactId>platform-common-redis</artifactId>
     <packaging>jar</packaging>
 
-    <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    </properties>
-
     <dependencies>
 
-        <dependency>
-            <groupId>org.example</groupId>
-            <artifactId>platform-common-core</artifactId>
-        </dependency>
-
+        <!-- Redis相关依赖（全部标记为optional，不传递） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
             <optional>true</optional>
         </dependency>
-    </dependencies>
 
+
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>platform-common-core</artifactId>
+        </dependency>
+
+    </dependencies>
 </project>
